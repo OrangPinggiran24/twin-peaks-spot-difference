@@ -20,23 +20,23 @@ const ALL_COLORS = Object.values(PALETTES).flat();
 export const THEMES = [
   {
     name: 'Sunny Garden', sky: ['#8fd3f4', '#d8f3ff'], ground: '#7ec850', groundY: 560,
-    kinds: ['tree', 'house', 'flower', 'flower', 'mushroom', 'cat', 'butterfly', 'kite', 'bird', 'cloud', 'sun', 'balloon'],
+    kinds: ['tree', 'house', 'flower', 'flower', 'flower', 'mushroom', 'cat', 'butterfly', 'butterfly', 'kite', 'bird', 'bird', 'cloud', 'sun', 'balloon', 'lamp'],
   },
   {
     name: 'Harbour Morning', sky: ['#a8dcf0', '#e8f7ff'], ground: '#3d9bc4', groundY: 520,
-    kinds: ['boat', 'boat', 'fish', 'fish', 'bird', 'bird', 'cloud', 'sun', 'kite', 'balloon', 'lamp', 'house'],
+    kinds: ['boat', 'boat', 'fish', 'fish', 'fish', 'bird', 'bird', 'cloud', 'cloud', 'sun', 'kite', 'balloon', 'lamp', 'house', 'star'],
   },
   {
     name: 'Winter Village', sky: ['#b8cfe8', '#eef4fb'], ground: '#f4f8fc', groundY: 560,
-    kinds: ['pine', 'pine', 'house', 'snowman', 'lamp', 'lamp', 'bird', 'cloud', 'star', 'cat', 'umbrella', 'tree'],
+    kinds: ['pine', 'pine', 'pine', 'house', 'house', 'snowman', 'lamp', 'lamp', 'bird', 'bird', 'cloud', 'star', 'cat', 'umbrella', 'tree', 'mushroom'],
   },
   {
     name: 'Star Voyage', sky: ['#141b3d', '#2b3568'], ground: '#3a4470', groundY: 620,
-    kinds: ['rocket', 'planet', 'planet', 'star', 'star', 'star', 'cat', 'balloon', 'kite', 'bird', 'lamp', 'mushroom'],
+    kinds: ['rocket', 'planet', 'planet', 'star', 'star', 'star', 'star', 'cat', 'balloon', 'kite', 'bird', 'lamp', 'mushroom', 'fish', 'butterfly'],
   },
   {
     name: 'Rainy Lane', sky: ['#93a8c4', '#cfdcee'], ground: '#6f9e5f', groundY: 560,
-    kinds: ['house', 'tree', 'umbrella', 'umbrella', 'lamp', 'cat', 'flower', 'mushroom', 'cloud', 'cloud', 'bird', 'butterfly'],
+    kinds: ['house', 'house', 'tree', 'tree', 'umbrella', 'umbrella', 'lamp', 'lamp', 'cat', 'flower', 'flower', 'mushroom', 'cloud', 'cloud', 'bird', 'butterfly'],
   },
 ];
 
@@ -51,16 +51,22 @@ function placeObjects(rng, theme) {
     let best = null;
     for (let attempt = 0; attempt < 60; attempt++) {
       const x = range(rng, 90, STAGE_W - 90);
-      const y = SKY_KINDS.has(kind)
-        ? range(rng, 90, theme.groundY - 190)
-        : range(rng, theme.groundY - 40, STAGE_H - 90);
+      const y = kind === 'fish'
+        ? range(rng, theme.groundY + 70, STAGE_H - 80)
+        : SKY_KINDS.has(kind)
+          ? range(rng, 90, theme.groundY - 190)
+          : range(rng, theme.groundY - 40, STAGE_H - 90);
       const clash = placed.some((p) => Math.hypot(p.x - x, p.y - y) < (p.size + size) * 1.25);
       if (!clash) { best = { x, y }; break; }
       if (!best) best = { x, y };
     }
     placed.push({
       kind, x: best.x, y: best.y, size,
-      color: pick(rng, ALL_COLORS),
+      color: kind === 'sun' || kind === 'star'
+        ? pick(rng, ['#f5c93d', '#ffd94d', '#f0a832'])
+        : kind === 'cloud'
+          ? pick(rng, ['#ffffff', '#eef6fc', '#dceefb'])
+          : pick(rng, ALL_COLORS),
       flip: rng() < 0.5 ? 1 : -1,
       id: placed.length,
     });
