@@ -1,3 +1,9 @@
+// Twin Peaks — Spot the Difference. Five seeded twin-panel scenes (meadow, harbour, kitchen,
+// observatory, night market) drawn procedurally on canvas; each round hides a set of differences
+// between the two panels, and the player clicks either panel to mark them against the clock.
+// Hints and misclicks cost points; the remaining counter stays big and centred so progress is
+// readable at a glance. This entrypoint hands the static game/ folder and its screenshots to
+// the grader exactly as the kit prescribes, with the dossier caps below.
 // A working best-game-01 entry (Node 22, standard library only): the game is this directory's
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
 // modules, no library and no network request), and the program hands it in. It copies game/ and
